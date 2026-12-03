@@ -168,3 +168,203 @@ function animateSparks() {
     requestAnimationFrame(animateSparks);
 }
 animateSparks();
+
+// ==========================================================================
+// 🚪 PART 4: Visitor Check-In & Email Alert Logger
+// ==========================================================================
+const VISITOR_ALERT_ENDPOINT = "https://formspree.io/f/mqpbzkpo";
+
+const visitorGate = document.getElementById("visitor-gate");
+const checkinForm = document.getElementById("visitor-checkin-form");
+const anonEnterBtn = document.getElementById("visitor-anon-btn");
+
+function sendVisitorAlert(visitorName, visitorPurpose) {
+    // Format exact IST date and time
+    const visitTimeIST = new Date().toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        dateStyle: "medium",
+        timeStyle: "medium"
+    });
+
+    // Detect basic device info
+    const isMobile = /Mobi|Android/i.test(navigator.userAgent);
+    const deviceType = isMobile ? "Mobile" : "Desktop/Laptop";
+
+    const payload = {
+        _subject: `👀 Portfolio Visit: ${visitorName} (${visitTimeIST})`,
+        Visitor_Name: visitorName,
+        Purpose_or_Note: visitorPurpose || "None provided",
+        Visited_At_IST: visitTimeIST,
+        Device: deviceType
+    };
+
+    // Send quietly in the background without delaying the user
+    fetch(VISITOR_ALERT_ENDPOINT, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+    }).catch(() => {
+        // Silently ignore network/ad-blocker errors so portfolio always opens
+    });
+}
+
+function unlockPortfolio(visitorName, visitorPurpose, isAnonymous = false) {
+    sessionStorage.setItem("portfolio_checked_in", "true");
+    sessionStorage.setItem("portfolio_visitor_name", visitorName);
+    sessionStorage.setItem("portfolio_visitor_purpose", visitorPurpose || "");
+    sessionStorage.setItem("portfolio_visitor_anon", isAnonymous ? "true" : "false");
+
+    if (visitorGate) {
+        visitorGate.classList.add("hidden");
+    }
+    sendVisitorAlert(visitorName, visitorPurpose);
+    setupSmartContactForm(); // Immediately configure the Contact form for this visitor!
+}
+
+
+if (visitorGate && checkinForm && anonEnterBtn) {
+    // If they already checked in during this browser tab session, skip the gate on refresh
+    if (sessionStorage.getItem("portfolio_checked_in") === "true") {
+        visitorGate.style.display = "none";
+    }
+
+    // Named entry
+    checkinForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("visitor-name").value.trim();
+        const purposeVal = document.getElementById("visitor-purpose").value.trim();
+        unlockPortfolio(nameVal || "Unnamed Visitor", purposeVal);
+    });
+
+    // Anonymous entry (still captures any optional note they typed!)
+    anonEnterBtn.addEventListener("click", () => {
+        const purposeVal = document.getElementById("visitor-purpose").value.trim();
+        unlockPortfolio("Anonymous Visitor", purposeVal, true);
+    });
+
+}
+
+// ==========================================================================
+// 💬 PART 5: Smart Direct & Anonymous Contact Form Controller
+// ==========================================================================
+function setupSmartContactForm() {
+    const msgForm = document.getElementById("direct-message-form");
+    const anonCheckbox = document.getElementById("msg-anon-checkbox");
+    const identitySection = document.getElementById("msg-identity-section");
+    const prefilledBadge = document.getElementById("prefilled-visitor-badge");
+    const displayVisitorName = document.getElementById("display-visitor-name");
+    const displayVisitorNote = document.getElementById("display-visitor-note");
+    const manualNameGroup = document.getElementById("manual-name-group");
+    const manualNameInput = document.getElementById("msg-sender-name");
+
+    if (!msgForm || !anonCheckbox) return;
+
+    const enteredAnon = sessionStorage.getItem("portfolio_visitor_anon") === "true";
+    const savedName = sessionStorage.getItem("portfolio_visitor_name") || "";
+    const savedPurpose = sessionStorage.getItem("portfolio_visitor_purpose") || "";
+
+    function syncFormUI() {
+        const sendAnon = anonCheckbox.checked;
+
+        if (sendAnon) {
+            // Completely remove identity badge, Your Name, and Contact box from screen
+            identitySection.style.display = "none";
+            manualNameInput.removeAttribute("required");
+        } else {
+            // Show identity section
+            identitySection.style.display = "flex";
+            if (!enteredAnon && savedName && savedName !== "Anonymous Visitor") {
+                // Case 1: Entered with name at gate -> show badge, hide manual name input
+                prefilledBadge.style.display = "flex";
+                displayVisitorName.textContent = savedName;
+                displayVisitorNote.textContent = savedPurpose ? `Note from check-in: "${savedPurpose}"` : "";
+                manualNameGroup.style.display = "none";
+                manualNameInput.removeAttribute("required");
+            } else {
+                // Case 2: Entered anonymously -> show manual name input, hide badge
+                prefilledBadge.style.display = "none";
+                manualNameGroup.style.display = "flex";
+                manualNameInput.setAttribute("required", "true");
+            }
+        }
+    }
+
+
+    // Set initial state based on how they entered the site
+    anonCheckbox.checked = enteredAnon;
+    syncFormUI();
+
+    // Update UI whenever they toggle the checkbox
+    anonCheckbox.onchange = syncFormUI;
+
+    // Handle Form Submission
+    msgForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById("msg-form-status");
+        const messageText = document.getElementById("msg-body").value.trim();
+        const contactDetails = document.getElementById("msg-sender-contact").value.trim();
+        const isAnonNow = anonCheckbox.checked;
+
+        let finalSenderName = "Anonymous";
+        let finalNote = "None";
+
+        if (!isAnonNow) {
+            if (!enteredAnon && savedName && savedName !== "Anonymous Visitor") {
+                finalSenderName = savedName;
+                finalNote = savedPurpose || "None";
+            } else {
+                finalSenderName = manualNameInput.value.trim() || "Unnamed Sender";
+            }
+        }
+
+        const sentTimeIST = new Date().toLocaleString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            dateStyle: "medium",
+            timeStyle: "medium"
+        });
+
+        const payload = {
+            _subject: `💌 Portfolio Message from ${finalSenderName}`,
+            Sender_Name: finalSenderName,
+            Anonymous_Message: isAnonNow ? "Yes" : "No",
+            CheckIn_Note: finalNote,
+            Contact_Info_Provided: isAnonNow ? "Hidden (Anonymous)" : (contactDetails || "Not provided"),
+            Message: messageText,
+            Sent_At_IST: sentTimeIST
+        };
+
+        statusEl.style.color = "#8b949e";
+        statusEl.textContent = "Sending your message...";
+
+        try {
+            const response = await fetch(msgForm.action, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (response.ok) {
+                statusEl.style.color = "#3fb950";
+                statusEl.textContent = "✅ Message delivered directly to Param!";
+                document.getElementById("msg-body").value = "";
+                document.getElementById("msg-sender-contact").value = "";
+                if (enteredAnon) manualNameInput.value = "";
+            } else {
+                statusEl.style.color = "#f85149";
+                statusEl.textContent = "❌ Could not send message. Please try emailing directly.";
+            }
+        } catch (err) {
+            statusEl.style.color = "#f85149";
+            statusEl.textContent = "❌ Network error. Please check your connection.";
+        }
+    };
+}
+
+// Run on initial page load (handles page refreshes after check-in)
+setupSmartContactForm();

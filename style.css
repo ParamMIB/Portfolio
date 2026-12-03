@@ -851,3 +851,386 @@ footer {
         mask-image: none;
     }
 }
+
+/* ==========================================================================
+   🚪 VISITOR CHECK-IN GATE STYLING
+   ========================================================================== */
+.visitor-gate {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 17, 23, 0.45);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.visitor-gate.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.visitor-card {
+    background: #161b22;
+    border: 1px solid rgba(88, 166, 255, 0.3);
+    border-radius: 14px;
+    padding: 32px 28px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    text-align: center;
+}
+
+.visitor-card h2 {
+    margin: 0 0 8px 0;
+    color: #58a6ff;
+    font-size: 1.45rem;
+}
+
+.visitor-subtitle {
+    margin: 0 0 22px 0;
+    color: #8b949e;
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+.visitor-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+}
+
+.v-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.v-input-group label {
+    font-size: 0.88rem;
+    color: #c9d1d9;
+    font-weight: 600;
+}
+
+.optional-tag {
+    color: #8b949e;
+    font-weight: 400;
+    font-size: 0.82rem;
+}
+
+.v-input-group input {
+    background: #0d1117;
+    border: 1px solid rgba(88, 166, 255, 0.3);
+    border-radius: 8px;
+    padding: 11px 13px;
+    color: #c9d1d9;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
+}
+
+.v-input-group input:focus {
+    outline: none;
+    border-color: #58a6ff;
+    box-shadow: 0 0 8px rgba(88, 166, 255, 0.25);
+}
+
+.v-enter-btn {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 4px;
+}
+
+.v-divider {
+    display: flex;
+    align-items: center;
+    margin: 18px 0;
+    color: #8b949e;
+    font-size: 0.85rem;
+}
+
+.v-divider::before,
+.v-divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid rgba(139, 148, 158, 0.25);
+}
+
+.v-divider span {
+    padding: 0 10px;
+}
+
+.v-anon-btn {
+    width: 100%;
+    background: transparent;
+    color: #8b949e;
+    border: 1px solid rgba(139, 148, 158, 0.35);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.v-anon-btn:hover {
+    color: #c9d1d9;
+    border-color: #58a6ff;
+    background: rgba(88, 166, 255, 0.08);
+}
+
+/* ==========================================================================
+   💬 SMART DIRECT & ANONYMOUS CONTACT FORM STYLING
+   ========================================================================== */
+.message-box-card {
+    margin-top: 28px;
+}
+
+.message-box-card h3 {
+    color: #58a6ff;
+    margin: 0 0 6px 0;
+}
+
+.msg-subtitle {
+    color: #8b949e;
+    font-size: 0.92rem;
+    margin: 0 0 20px 0;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+}
+
+.anon-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background-color: #0d1117;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(88, 166, 255, 0.25);
+    color: #c9d1d9;
+    font-weight: 600;
+    user-select: none;
+    width: fit-content;
+}
+
+.anon-toggle-label input[type="checkbox"] {
+    accent-color: #58a6ff;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.identity-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.visitor-identity-badge {
+    background: rgba(88, 166, 255, 0.1);
+    border: 1px solid rgba(88, 166, 255, 0.35);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #c9d1d9;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.visitor-identity-badge strong {
+    color: #58a6ff;
+}
+
+.visitor-identity-badge small {
+    color: #8b949e;
+    font-size: 0.85rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    color: #c9d1d9;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    background-color: #0d1117;
+    border: 1px solid rgba(88, 166, 255, 0.3);
+    border-radius: 6px;
+    padding: 12px;
+    color: #c9d1d9;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #58a6ff;
+    box-shadow: 0 0 8px rgba(88, 166, 255, 0.2);
+}
+
+/* Keep .hidden at the bottom with !important so nothing overrides it */
+.hidden {
+    display: none !important;
+}
+
+.submit-msg-btn {
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    align-self: flex-start;
+}
+
+.form-status-msg {
+    margin: 4px 0 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   💬 SEPARATE DIRECT MESSAGE CARD STYLING
+   ========================================================================== */
+.message-box-card {
+    margin-top: 28px;
+}
+
+.message-box-card h3 {
+    color: #58a6ff;
+    margin: 0 0 6px 0;
+}
+
+.msg-subtitle {
+    color: #8b949e;
+    font-size: 0.92rem;
+    margin: 0 0 20px 0;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.anon-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background-color: #0d1117;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(88, 166, 255, 0.25);
+    color: #c9d1d9;
+    font-weight: 600;
+    user-select: none;
+    width: fit-content;
+}
+
+.anon-toggle-label input[type="checkbox"] {
+    accent-color: #58a6ff;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.identity-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.visitor-identity-badge {
+    background: rgba(88, 166, 255, 0.1);
+    border: 1px solid rgba(88, 166, 255, 0.35);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #c9d1d9;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.visitor-identity-badge strong {
+    color: #58a6ff;
+}
+
+.visitor-identity-badge small {
+    color: #8b949e;
+    font-size: 0.85rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    color: #c9d1d9;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    background-color: #0d1117;
+    border: 1px solid rgba(88, 166, 255, 0.3);
+    border-radius: 6px;
+    padding: 12px;
+    color: #c9d1d9;
+    font-family: inherit;
+    font-size: 0.95rem;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #58a6ff;
+    box-shadow: 0 0 8px rgba(88, 166, 255, 0.2);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.submit-msg-btn {
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    align-self: flex-start;
+}
+
+.form-status-msg {
+    margin: 4px 0 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}

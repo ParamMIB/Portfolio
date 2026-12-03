@@ -8,6 +8,32 @@
     <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
+    <!-- VISITOR CHECK-IN GATE -->
+    <div id="visitor-gate" class="visitor-gate">
+        <div class="visitor-card">
+            <h2>👋 Welcome to Param's Portfolio</h2>
+            <p class="visitor-subtitle">Sign the visitor log before stepping in, or continue anonymously.</p>
+            
+            <form id="visitor-checkin-form" class="visitor-form">
+                <div class="v-input-group">
+                    <label for="visitor-name">Your Name</label>
+                    <input type="text" id="visitor-name" placeholder="Enter your name..." required>
+                </div>
+                
+                <div class="v-input-group">
+                    <label for="visitor-purpose">Note / Purpose <span class="optional-tag">(Optional)</span></label>
+                    <input type="text" id="visitor-purpose" placeholder="Anything you'd like to mention...">
+                </div>
+
+                <button type="submit" class="btn v-enter-btn">Enter Portfolio</button>
+            </form>
+
+            <div class="v-divider"><span>or</span></div>
+
+            <button type="button" id="visitor-anon-btn" class="v-anon-btn">Continue Anonymously</button>
+        </div>
+    </div>
+
     <!-- ⚡ Interactive Electric Background Canvas -->
     <canvas id="spark-canvas"></canvas>
 
@@ -272,15 +298,63 @@
             
         </section>
 
-        <!-- CONTACT VIEW (Safely Kept & Polished) -->
+        <!-- CONTACT VIEW -->
         <section id="contact" class="page-view">
             <h2>✉️ Contact Information</h2>
+            
+            <!-- Block 1: Contact Details -->
             <div class="contact-card">
                 <p>Feel free to reach out to me for collaborations, questions, or campus networking:</p>
                 <ul class="contact-list">
                     <li>📧 <strong>Email:</strong> <a href="mailto:param_a@ece.iitr.ac.in">param_a@ece.iitr.ac.in</a></li>
                     <li>📞 <strong>Contact Number:</strong> <a href="tel:+917863839363">+91 78638 39363</a></li>
                 </ul>
+            </div>
+
+            <!-- Block 2: Separate Direct Message Box -->
+            <div class="contact-card message-box-card">
+                <h3>💬 Send a Direct Message</h3>
+                <p class="msg-subtitle">Send a note straight to my inbox—using your visitor details or completely anonymously.</p>
+
+                <form id="direct-message-form" action="https://formspree.io/f/xzegpbgp" method="POST" class="contact-form">
+                    
+                    <!-- Anonymous Toggle -->
+                    <label class="anon-toggle-label">
+                        <input type="checkbox" id="msg-anon-checkbox">
+                        <span>Send anonymously</span>
+                    </label>
+
+                    <!-- Non-Anonymous Fields (Hides completely when "Send anonymously" is checked) -->
+                    <div id="msg-identity-section" class="identity-fields">
+                        
+                        <!-- Case 1: Shown ONLY if user entered their name at the gate -->
+                        <div id="prefilled-visitor-badge" class="visitor-identity-badge">
+                            <span>👤 Sending as: <strong id="display-visitor-name"></strong></span>
+                            <small id="display-visitor-note"></small>
+                        </div>
+
+                        <!-- Case 2: Shown ONLY if user entered anonymously at the gate -->
+                        <div id="manual-name-group" class="form-group">
+                            <label for="msg-sender-name">Your Name</label>
+                            <input type="text" id="msg-sender-name" placeholder="Enter your name...">
+                        </div>
+
+                        <!-- Optional Contact Info (Hidden when Anonymous is checked) -->
+                        <div class="form-group">
+                            <label for="msg-sender-contact">How can I reach you back? <span class="optional-tag">(Optional: Email, Phone, Instagram, LinkedIn...)</span></label>
+                            <input type="text" id="msg-sender-contact" placeholder="e.g., @your_insta, ://linkedin.com, +91..., or email">
+                        </div>
+                    </div>
+
+                    <!-- Message Box (Always visible) -->
+                    <div class="form-group">
+                        <label for="msg-body">Your Message</label>
+                        <textarea id="msg-body" rows="4" placeholder="Write your message, feedback, or idea here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn submit-msg-btn">Send Message</button>
+                    <p id="msg-form-status" class="form-status-msg"></p>
+                </form>
             </div>
         </section>
 
